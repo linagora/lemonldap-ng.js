@@ -37,10 +37,14 @@ export type Mongo_Args = {
   [key: (typeof ref)[number]]: string | number | undefined;
 };
 
+/* Configurations are stored with their number as string _id. LLNG_Conf has an
+ * index signature, so mongodb 7 would otherwise infer the _id type as `never`. */
+type Mongo_Conf_Doc = LLNG_Conf & { _id?: string };
+
 class MongoConf implements Conf_Accessor {
   colName: string;
   db: Db | undefined;
-  col: Collection<LLNG_Conf> | undefined;
+  col: Collection<Mongo_Conf_Doc> | undefined;
 
   constructor(args: Mongo_Args) {
     const dbName: string = args.dbName || "llConfDB";
@@ -69,7 +73,7 @@ class MongoConf implements Conf_Accessor {
         this.db = mongo.db(dbName);
         if (this.db === undefined)
           throw new Error("Unable to connect to Mongo");
-        this.col = this.db.collection<LLNG_Conf>(this.colName);
+        this.col = this.db.collection<Mongo_Conf_Doc>(this.colName);
       })
       .catch((err) => {
         throw new Error(err);
