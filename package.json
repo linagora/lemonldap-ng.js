@@ -70,7 +70,6 @@
     "express": "^5.1.0",
     "globals": "^17.7.0",
     "lasso.js": "^0.2.3",
-    "normalize-url": "^8.0.1",
     "prettier": "^3.5.3",
     "redis-mock": "^0.56.3",
     "rimraf": "^6.0.1",
@@ -90,7 +89,7 @@
   "overrides": {
     "@tootallnate/once": "^3.0.1",
     "glob": "^14.0.3",
-    "minimatch": "^11.0.3",
+    "minimatch": "^11.0.31",
     "serialize-javascript": "^7.1.4",
     "tar": "^7.5.8"
   },

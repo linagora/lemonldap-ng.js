@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.10.4
+
+- conf-mongodb: update mongodb dependency to 7.8.0 (GHSA-qmhq-mh7j-xr7c)
+
+## 0.10.3
+
+- handler: **security** — only an SSO session authenticates: a session the
+  store holds under the cookie value with another `_session_kind` (an OIDC
+  session when `oidcStorage` is unset) is refused, as in the Perl handler; a
+  session without a numeric `_utime` is treated as expired
+
+## 0.10.2
+
+- handler: a user refused by the `default` location rule is answered 403
+  instead of 503 (the refusal was rejected as an error, see
+  [ldap-rest#855](https://github.com/linagora/ldap-rest/issues/855))
+
+## 0.10.1
+
+- handler: **security** — rules are matched against a canonical request URI
+  (port of `Lemonldap::NG::Handler::Main::canonicalUri()`): decoded until stable
+  (`%2f`, `%252f`), duplicate slashes removed, query string kept. This completes
+  the CVE-2020-24660 fix (see
+  [GHSA-74vj-gq94-gp9r](https://github.com/LemonLDAPNG/lemonldap-ng.js/security/advisories/GHSA-74vj-gq94-gp9r))
+- handler: **security** — a raw or decoded `.`/`..` segment is refused (400) and
+  rules are matched case-insensitively (`(?-i:...)` opts out): Node.js routers
+  do not normalize dot segments and may ignore case
+- handler: **security** — a rule is tried on path and query, then on the path
+  alone (`^/admin$` applies to `/admin?x=1`); a decoded `%3f` stays encoded
+- handler: **security** — the `Host` header is validated (400) and normalized
+  (port, IPv6 brackets, trailing dot, case) to resolve the virtual host,
+  maintenance mode and HTTPS; configuration keys are normalized the same way
+- handler: redirections use the requested URI, and the portal `url` parameter is
+  its base64; the URI is escaped in logs
+- safelib: `hostname()` normalizes the Host header like the handler
+- handler: `normalize-url` is dropped, the obsolete Jest tests are replaced by
+  Vitest tests
+
 ## 0.10.0
 
 - All packages: ship `.d.mts` declarations and declare per-condition
