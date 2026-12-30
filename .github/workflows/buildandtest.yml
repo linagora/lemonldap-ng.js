@@ -255,4 +255,4 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm audit --audit-level=high
+      - run: node scripts/audit.mjs
