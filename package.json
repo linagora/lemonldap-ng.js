@@ -88,10 +88,20 @@
   },
   "overrides": {
     "@tootallnate/once": "^3.0.1",
-    "glob": "^14.0.3",
+    "glob": "^15.0.19",
     "minimatch": "^11.0.31",
+    "node-gyp": "^13.2.0",
     "serialize-javascript": "^7.1.4",
-    "tar": "^7.5.8"
+    "tar": "^8.2.1"
   },
-  "version": ""
+  "version": "",
+  "allowScripts": {
+    "oracledb": true,
+    "modern-syslog": true,
+    "re2@1.26.1": true,
+    "sqlite3": true,
+    "lasso.js": true,
+    "kerberos": true,
+    "better-sqlite3": true
+  }
 }
